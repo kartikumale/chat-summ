@@ -1,0 +1,8 @@
+{
+  "name": "Copy of Copy of ChartSumm: Secure AI Business Hub",
+  "description": "A high-security, end-to-end encrypted messaging platform featuring AI-powered group chat summarization using Gemini 3.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

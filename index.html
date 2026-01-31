@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureChat Pro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; transition: background-color 0.3s ease, color 0.3s ease; }
+    
+    /* Theme Definitions based on reference palettes */
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #4338ca;
+      --primary-light: #eef2ff;
+      --bg-main: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #f1f5f9;
+    }
+
+    /* Midnight Stealth (Dark/Purple) */
+    .theme-midnight {
+      --primary: #6E85B2;
+      --primary-dark: #3E2C41;
+      --primary-light: #261C2C;
+      --bg-main: #0f172a;
+      --bg-card: #1e293b;
+      --text-main: #f8fafc; /* White/Light text for dark mode */
+      --text-muted: #94a3b8;
+      --border: #334155;
+      background-color: #0f172a !important;
+      color: #f8fafc;
+    }
+
+    /* Amber Slate (Requested Palette) */
+    .theme-amber {
+      --primary: #F4A950;
+      --primary-dark: #161B21;
+      --primary-light: #212831;
+      --bg-main: #161B21;
+      --bg-card: #1c232b;
+      --text-main: #ffffff;
+      --text-muted: #94a3b8;
+      --border: #2d3748;
+      background-color: #161B21 !important;
+      color: #ffffff;
+    }
+
+    /* Gold Standard (Cream/Amber) */
+    .theme-gold {
+      --primary: #D89216;
+      --primary-dark: #374045;
+      --primary-light: #E1D89F;
+      --bg-main: #fdfbf7;
+      --bg-card: #ffffff;
+      --text-main: #2C061F;
+      --text-muted: #6b7280;
+      --border: #f3f4f6;
+    }
+
+    /* Cyber Mint (Teal/Lavender) */
+    .theme-cyber {
+      --primary: #719FB0;
+      --primary-dark: #351F39;
+      --primary-light: #A0C1B8;
+      --bg-main: #f0f4f8;
+      --bg-card: #ffffff;
+      --text-main: #726A95;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    /* Autumn Office (Tan/Orange) */
+    .theme-autumn {
+      --primary: #B85C38;
+      --primary-dark: #5C3D2E;
+      --primary-light: #E0C097;
+      --bg-main: #fcf9f6;
+      --bg-card: #ffffff;
+      --text-main: #2D2424;
+      --text-muted: #6b7280;
+      --border: #f3f4f6;
+    }
+
+    /* CSS Overrides to apply variables without changing component JSX */
+    [class*="theme-"] .bg-white { background-color: var(--bg-card) !important; }
+    [class*="theme-"] .bg-slate-50 { background-color: var(--bg-main) !important; }
+    [class*="theme-"] .bg-gray-50 { background-color: var(--bg-main) !important; }
+    [class*="theme-"] .bg-indigo-600 { background-color: var(--primary) !important; }
+    [class*="theme-"] .bg-indigo-50 { background-color: var(--primary-light) !important; }
+    [class*="theme-"] .bg-slate-900 { background-color: var(--primary-dark) !important; }
+    [class*="theme-"] .bg-[#020617] { background-color: var(--primary-dark) !important; }
+    
+    /* Dynamic Text Coordination */
+    [class*="theme-"] .text-indigo-600 { color: var(--primary) !important; }
+    [class*="theme-"] .text-indigo-500 { color: var(--primary) !important; }
+    
+    /* Main Text Scaling */
+    [class*="theme-"] .text-slate-900,
+    [class*="theme-"] .text-slate-800,
+    [class*="theme-"] .text-slate-700,
+    [class*="theme-"] .text-black { color: var(--text-main) !important; }
+    
+    /* Muted Text Scaling */
+    [class*="theme-"] .text-slate-600,
+    [class*="theme-"] .text-slate-500,
+    [class*="theme-"] .text-slate-400 { color: var(--text-muted) !important; }
+    
+    [class*="theme-"] .border-indigo-500 { border-color: var(--primary) !important; }
+    [class*="theme-"] .border-gray-100,
+    [class*="theme-"] .border-slate-100 { border-color: var(--border) !important; }
+
+    /* Specific Dark Mode Refinements */
+    .theme-midnight .bg-white\/95, .theme-amber .bg-white\/95 { background-color: rgba(30, 41, 59, 0.95) !important; }
+    .theme-midnight .bg-slate-50\/50, .theme-amber .bg-slate-50\/50 { background-color: rgba(15, 23, 42, 0.5) !important; }
+    .theme-midnight input, .theme-amber input,
+    .theme-midnight textarea, .theme-amber textarea { 
+      color: var(--text-main) !important; 
+      background-color: var(--border) !important;
+    }
+    .theme-midnight .bg-slate-100, .theme-amber .bg-slate-100 { background-color: var(--border) !important; }
+    .theme-midnight .text-indigo-100, .theme-amber .text-indigo-100 { color: #e2e8f0 !important; }
+
+    /* Glass and Scrollbar */
+    .glass-morphism {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    
+    .custom-scrollbar {
+      scrollbar-width: thin;
+      scrollbar-color: #cbd5e1 transparent;
+    }
+    
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background-color: #cbd5e1;
+      border-radius: 20px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+      transition: background-color 0.2s ease;
+    }
+    
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background-color: #94a3b8;
+    }
+
+    .no-select {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900 overflow-hidden">
+  <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
